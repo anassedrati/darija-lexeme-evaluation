@@ -1,0 +1,52 @@
+Raw_OCR,Extracted_Lemma,POS_Tag,Evaluation Result
+شواف (ظلة تتقدم الباب),شواف,NOUN,Correct
+گرنه,گرنة,NOUN,Incorrect letter
+أكدال (بستان فسيح مسور),أكدال,NOUN,Incorrect letter
+لوزه (من عمل الزليج),لوزة,NOUN,Correct
+رَطَّب,رطب,VERB,Incorrect lemma
+رفق (الحيط),رفق,VERB,Correct
+مَرْسطان (مارستان),مرسطان,NOUN,Correct
+درازه (معامل النسيج الصوفي),درازة,NOUN,Correct
+طرازه,طرازة,NOUN,Correct
+دار السکه,دار السكة,NOUN,Correct
+دگانه,دگانة,NOUN,Incorrect letter
+السرير,سرير,NOUN,Correct
+لسمخ,سمخ,NOUN,Correct
+السملالي,سملالي,ADJ,Incorrect POS
+السموم,سموم,NOUN,Correct
+السميق,سميق,NOUN,Correct
+لي بوشرايط: انظر روطالة,لي بوشرايط,NOUN,Incorrect lemma
+البيار,بيار,NOUN,Correct
+البياض,بياض,NOUN,Correct
+بيبل (مركب وحيد الصاري),بيبل,NOUN,Correct
+تشكى على,تشكى,VERB,Correct
+تشكى من,تشكى,VERB,Correct
+تصاحب مع,تصاحب,VERB,Correct
+تصوّر,تصور,VERB,Incorrect lemma
+أبرد,أبرد,NOUN,Correct
+اگال,اگال,NOUN,Incorrect letter
+خمخم,خمخم,VERB,Correct
+الدبدوب,دبدوب,NOUN,Correct
+البور,بور,NOUN,Correct
+البوسة,بوسة,NOUN,Correct
+بوسكة,بوسكة,NOUN,Correct
+بوصيحة,بوصيحة,NOUN,Correct
+بوفرططو,بوفرططو,NOUN,Correct
+التوحويح,توحويح,NOUN,Correct
+التحتحيت,تحتحيت,NOUN,Correct
+الحرگوص,حرگوص,NOUN,Incorrect letter
+الباسينة,باسينة,NOUN,Correct
+البرَّاكة,براكة,NOUN,Correct
+بورگراك,بورگراك,NOUN,Incorrect letter
+التبركيك,تبركيك,NOUN,Incorrect letter
+التخبية,تخبية,NOUN,Correct
+مشارب,مشارب,NOUN,Plural
+تقطيب (ندريسية),تقطيب,NOUN,Correct
+مكفي (مطهرة خاصة باليهود),مكفي,NOUN,Correct
+مَادْرِيَّه,مادرية,NOUN,Correct
+منشار,منشار,NOUN,Correct
+نشبت السفينة (ف الرمل),نشب,VERB,Correct
+البحر تينغل,نغل,VERB,Correct
+گدم,گدم,VERB,Incorrect letter
+تراكى,تراكى,VERB,Correct
+الإقامة,إقامة,NOUN,Correct
