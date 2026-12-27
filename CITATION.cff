@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "Darija Lexemes: a lexical dataset of Moroccan Arabic"
+version: "1.0"
+doi: 10.5281/zenodo.25698681
+date-released: "2026-12-28"
+license: CC0-1.0
+repository-code: "https://github.com/anassedrati/darija-lexeme-evaluation"
+authors:
+  - family-names: Sedrati
+    given-names: Anass
+    affiliation: "KTH Royal Institute of Technology"
+  - family-names: Afifi
+    given-names: Mounir
+    affiliation: "Wikimedia Morocco"
+  - family-names: Benkhadra
+    given-names: Reda
+    affiliation: "Wikimedia Morocco"
+abstract: >-
+  5,017 words of Moroccan Darija (Moroccan Arabic) with 15,731 word forms.
+  Four out of five words come from printed dictionaries that native speakers
+  digitized, corrected and gave one consistent spelling.
+keywords:
+  - Moroccan Arabic
+  - Darija
+  - lexicography
+  - low-resource languages
+  - Wikidata
+  - lexemes
+references:
+  - type: conference-paper
+    title: "Creating Lexical Resources for Moroccan Darija: Transforming Print Dictionaries into Structured Digital Datasets"
+    authors:
+      - family-names: Sedrati
+        given-names: Anass
+      - family-names: Afifi
+        given-names: Mounir
+      - family-names: Benkhadra
+        given-names: Reda
+    collection-title: "Proceedings of the 14th Global Wordnet Conference"
+    year: 2027

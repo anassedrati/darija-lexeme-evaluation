@@ -1,0 +1,73 @@
+These queries were run on https://query.wikidata.org to export the dataset.
+
+==== Query 1: list of all Moroccan Arabic Lexemes (run on 26 December 2026) ====
+
+# One row per Moroccan Arabic Lexeme: word, category, meaning, Forms, Senses, sources with pages
+SELECT ?lexeme ?lemma ?category ?meaning
+  (COALESCE(?f, 0) AS ?forms) (COALESCE(?s, 0) AS ?senses) (COALESCE(?i, 0) AS ?linkedSenses)
+  (COALESCE(?c, 0) AS ?sourceClaims) ?sources
+WHERE {
+  { SELECT ?lexeme (GROUP_CONCAT(DISTINCT STR(?w); separator=" / ") AS ?lemma)
+    WHERE { ?lexeme dct:language wd:Q56426 ; wikibase:lemma ?w . } GROUP BY ?lexeme }
+  OPTIONAL { ?lexeme wikibase:lexicalCategory ?cat . ?cat rdfs:label ?category . FILTER(LANG(?category) = "en") }
+  OPTIONAL { SELECT ?lexeme (COUNT(DISTINCT ?form) AS ?f)
+    WHERE { ?lexeme dct:language wd:Q56426 ; ontolex:lexicalForm ?form . } GROUP BY ?lexeme }
+  OPTIONAL { SELECT ?lexeme (COUNT(DISTINCT ?sense) AS ?s)
+    WHERE { ?lexeme dct:language wd:Q56426 ; ontolex:sense ?sense . } GROUP BY ?lexeme }
+  OPTIONAL { SELECT ?lexeme (COUNT(DISTINCT ?linked) AS ?i)
+    WHERE { ?lexeme dct:language wd:Q56426 ; ontolex:sense ?linked . ?linked wdt:P5137 ?item . } GROUP BY ?lexeme }
+  OPTIONAL { SELECT ?lexeme (GROUP_CONCAT(DISTINCT STR(?gloss); separator="; ") AS ?meaning)
+    WHERE { ?lexeme dct:language wd:Q56426 ; ontolex:sense ?sn . ?sn skos:definition ?gloss . FILTER(LANG(?gloss) = "en") } GROUP BY ?lexeme }
+  OPTIONAL { SELECT ?lexeme (COUNT(DISTINCT ?claim) AS ?c) (GROUP_CONCAT(DISTINCT ?entry; separator=" | ") AS ?sources)
+    WHERE {
+      ?lexeme dct:language wd:Q56426 ; p:P1343 ?claim . ?claim ps:P1343 ?book .
+      OPTIONAL { ?book rdfs:label ?en . FILTER(LANG(?en) = "en") }
+      OPTIONAL { ?book rdfs:label ?ar . FILTER(LANG(?ar) = "ar") }
+      OPTIONAL { ?claim pq:P304 ?page . }
+      BIND(COALESCE(?en, ?ar, ?book) AS ?title)
+      BIND(IF(BOUND(?page), ", p. ", "") AS ?sep)
+      BIND(COALESCE(?page, "") AS ?pg)
+      BIND(CONCAT(STR(?title), ?sep, ?pg) AS ?entry)
+    } GROUP BY ?lexeme }
+}
+ORDER BY ?lexeme
+
+==== Query 2: meanings, gender, origin and links (run on 27 December 2026) ====
+
+# meanings, gender, origin and links of all Moroccan Arabic Lexemes, one fact per line
+SELECT ?lexeme ?what ?value ?name
+WHERE {
+  { ?lexeme dct:language wd:Q56426 ; ontolex:sense ?s1 .
+    ?s1 skos:definition ?value .
+    BIND(LANG(?value) AS ?what) }
+  UNION
+  { ?lexeme dct:language wd:Q56426 ; ontolex:sense ?s2 .
+    ?s2 wdt:P5137 ?value .
+    BIND("item" AS ?what) }
+  UNION
+  { ?lexeme dct:language wd:Q56426 ; wdt:P5185 ?value .
+    ?value rdfs:label ?name . FILTER(LANG(?name) = "en")
+    BIND("gender" AS ?what) }
+  UNION
+  { ?lexeme dct:language wd:Q56426 ; wdt:P15062 ?value .
+    ?value rdfs:label ?name . FILTER(LANG(?name) = "en")
+    BIND("origin language" AS ?what) }
+  UNION
+  { ?lexeme dct:language wd:Q56426 ; wdt:P5191 ?value .
+    ?value wikibase:lemma ?name .
+    BIND("source word" AS ?what) }
+  UNION
+  { ?lexeme dct:language wd:Q56426 ; wdt:P5191 ?word .
+    ?word dct:language ?value .
+    ?value rdfs:label ?name . FILTER(LANG(?name) = "en")
+    BIND("source word language" AS ?what) }
+}
+
+==== Query 3: word forms (run on 27 December 2026) ====
+
+# all word forms of all Moroccan Arabic Lexemes, one form per line
+SELECT ?lexeme ?form ?word
+WHERE {
+  ?lexeme dct:language wd:Q56426 ; ontolex:lexicalForm ?form .
+  ?form ontolex:representation ?word .
+}
